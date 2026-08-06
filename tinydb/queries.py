@@ -222,18 +222,7 @@ class Query(QueryInstance):
             raise ValueError('Query has no path')
 
         def runner(value):
-            try:
-                # Resolve the path
-                for part in self._path:
-                    if isinstance(part, str):
-                        value = value[part]
-                    else:
-                        value = part(value)
-            except (KeyError, TypeError):
-                return False
-            else:
-                # Perform the specified test
-                return test(value)
+            pass
 
         return QueryInstance(
             lambda value: runner(value),
