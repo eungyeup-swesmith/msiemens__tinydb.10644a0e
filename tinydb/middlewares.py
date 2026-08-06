@@ -19,8 +19,8 @@ class Middleware:
     """
 
     def __init__(self, storage_cls) -> None:
-        self._storage_cls = storage_cls
-        self.storage: Storage = None  # type: ignore
+        self._storage_cls = None
+        self.storage: Storage = None
 
     def __call__(self, *args, **kwargs):
         """
