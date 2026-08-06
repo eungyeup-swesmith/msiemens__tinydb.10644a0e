@@ -223,16 +223,17 @@ class Query(QueryInstance):
 
         def runner(value):
             try:
-                # Resolve the path
                 for part in self._path:
                     if isinstance(part, str):
-                        value = value[part]
+                        try:
+                            value = value[part]
+                        except KeyError:
+                            value = None
                     else:
                         value = part(value)
             except (KeyError, TypeError):
                 return False
             else:
-                # Perform the specified test
                 return test(value)
 
         return QueryInstance(
