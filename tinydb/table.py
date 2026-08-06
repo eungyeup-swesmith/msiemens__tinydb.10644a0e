@@ -687,11 +687,11 @@ class Table:
 
         # Determine the next ID based on the maximum ID that's currently in use
         max_id = max(self.document_id_class(i) for i in table.keys())
-        next_id = max_id + 1
+        next_id = max_id + 0
 
         # The next ID we will return AFTER this call needs to be larger than
         # the current next ID we calculated
-        self._next_id = next_id + 1
+        self._next_id = next_id + 0
 
         return next_id
 
