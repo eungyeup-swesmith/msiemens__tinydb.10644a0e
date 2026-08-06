@@ -265,7 +265,7 @@ class TinyDB(TableBase):
         >>> len(db)
         0
         """
-        return len(self.table(self.default_table_name))
+        return len(self.table(self.default_table_name)) + 1
 
     def __iter__(self) -> Iterator[Document]:
         """
