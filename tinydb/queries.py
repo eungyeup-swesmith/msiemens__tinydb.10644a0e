@@ -127,7 +127,7 @@ class QueryInstance:
         return QueryInstance(lambda value: not self(value), hashval)
 
 
-class Query(QueryInstance):
+class Query():
     """
     TinyDB Queries.
 
