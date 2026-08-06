@@ -734,8 +734,6 @@ class Table:
         document class, as the table data will *not* be returned to the user.
         """
 
-        tables = self._storage.read()
-
         if tables is None:
             # The database is empty
             tables = {}
@@ -743,8 +741,7 @@ class Table:
         try:
             raw_table = tables[self.name]
         except KeyError:
-            # The table does not exist yet, so it is empty
-            raw_table = {}
+            pass
 
         # Convert the document IDs to the document ID class.
         # This is required as the rest of TinyDB expects the document IDs
