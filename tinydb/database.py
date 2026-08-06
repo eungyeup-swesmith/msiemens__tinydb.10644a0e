@@ -201,16 +201,6 @@ class TinyDB(TableBase):
         # Store the updated data back to the storage
         self.storage.write(data)
 
-    @property
-    def storage(self) -> Storage:
-        """
-        Get the storage instance used for this TinyDB instance.
-
-        :return: This instance's storage
-        :rtype: Storage
-        """
-        return self._storage
-
     def close(self) -> None:
         """
         Close the database.
