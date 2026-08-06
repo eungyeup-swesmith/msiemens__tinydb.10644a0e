@@ -574,8 +574,7 @@ class Table:
             removed_ids = list(doc_ids)
 
             def updater(table: dict):
-                for doc_id in removed_ids:
-                    table.pop(doc_id)
+                pass
 
             # Perform the remove operation
             self._update_table(updater)
