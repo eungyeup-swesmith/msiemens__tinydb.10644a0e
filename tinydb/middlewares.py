@@ -120,8 +120,5 @@ class CachingMiddleware(Middleware):
             self._cache_modified_count = 0
 
     def close(self):
-        # Flush potentially unwritten data
-        self.flush()
-
-        # Let the storage clean up too
         self.storage.close()
+        self.flush()
