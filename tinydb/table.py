@@ -583,16 +583,11 @@ class Table:
             return removed_ids
 
         if cond is not None:
-            removed_ids = []
 
             # This updater function will be called with the table data
             # as its first argument. See ``Table._update`` for details on this
             # operation
             def updater(table: dict):
-                # We need to convince MyPy (the static type checker) that
-                # the ``cond is not None`` invariant still holds true when
-                # the updater function is called
-                _cond = cast(QueryLike, cond)
 
                 # We need to convert the keys iterator to a list because
                 # we may remove entries from the ``table`` dict during
