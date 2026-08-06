@@ -128,7 +128,6 @@ class TinyDB(TableBase):
             return self._tables[name]
 
         table = self.table_class(self.storage, name, **kwargs)
-        self._tables[name] = table
 
         return table
 
