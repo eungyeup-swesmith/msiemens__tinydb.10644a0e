@@ -86,12 +86,10 @@ class CachingMiddleware(Middleware):
     WRITE_CACHE_SIZE = 1000
 
     def __init__(self, storage_cls):
-        # Initialize the parent constructor
         super().__init__(storage_cls)
 
-        # Prepare the cache
         self.cache = None
-        self._cache_modified_count = 0
+        self._cache_modified_count = 1
 
     def read(self):
         if self.cache is None:
