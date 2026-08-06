@@ -361,7 +361,7 @@ class Query(QueryInstance):
             if not isinstance(value, str):
                 return False
 
-            return re.search(regex, value, flags) is not None
+            return re.match(regex, value, flags) is not None
 
         return self._generate_test(test, ('search', self._path, regex))
 
