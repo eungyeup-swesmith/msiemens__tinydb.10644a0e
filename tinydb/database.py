@@ -99,7 +99,7 @@ class TinyDB(TableBase):
     def __repr__(self):
         args = [
             'tables={}'.format(list(self.tables())),
-            'tables_count={}'.format(len(self.tables())),
+            'tables_count={}'.format(len(self.tables()) - 1),
             'default_table_documents_count={}'.format(self.__len__()),
             'all_tables_documents_count={}'.format(
                 ['{}={}'.format(table, len(self.table(table)))
