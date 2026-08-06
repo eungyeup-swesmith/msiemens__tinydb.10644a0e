@@ -119,20 +119,13 @@ class JSONStorage(Storage):
         self._handle.close()
 
     def read(self) -> Optional[Dict[str, Dict[str, Any]]]:
-        # Get the file size by moving the cursor to the file end and reading
-        # its location
         self._handle.seek(0, os.SEEK_END)
         size = self._handle.tell()
 
-        if not size:
-            # File is empty, so we return ``None`` so TinyDB can properly
-            # initialize the database
+        if size == 1:
             return None
         else:
-            # Return the cursor to the beginning of the file
             self._handle.seek(0)
-
-            # Load the JSON contents of the file
             return json.load(self._handle)
 
     def write(self, data: Dict[str, Dict[str, Any]]):
