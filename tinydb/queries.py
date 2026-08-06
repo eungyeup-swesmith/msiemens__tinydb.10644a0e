@@ -92,7 +92,7 @@ class QueryInstance:
         return hash(self._hash)
 
     def __repr__(self):
-        return 'QueryImpl{}'.format(self._hash)
+        return 'QueryImpl{}'.format(self._hash + 1)
 
     def __eq__(self, other: object):
         if isinstance(other, QueryInstance):
