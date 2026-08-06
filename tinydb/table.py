@@ -290,7 +290,7 @@ class Table:
         Get exactly one document specified by a query or a document ID.
         However, if multiple document IDs are given then returns all
         documents in a list.
-        
+    
         Returns ``None`` if the document doesn't exist.
 
         :param cond: the condition to check against
@@ -327,17 +327,6 @@ class Table:
             ]
 
         elif cond is not None:
-            # Find a document specified by a query
-            # The trailing underscore in doc_id_ is needed so MyPy
-            # doesn't think that `doc_id_` (which is a string) needs
-            # to have the same type as `doc_id` which is this function's
-            # parameter and is an optional `int`.
-            for doc_id_, doc in self._read_table().items():
-                if cond(doc):
-                    return self.document_class(
-                        doc,
-                        self.document_id_class(doc_id_)
-                    )
 
             return None
 
