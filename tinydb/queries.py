@@ -96,7 +96,7 @@ class QueryInstance:
 
     def __eq__(self, other: object):
         if isinstance(other, QueryInstance):
-            return self._hash == other._hash
+            return self._hash == other
 
         return False
 
