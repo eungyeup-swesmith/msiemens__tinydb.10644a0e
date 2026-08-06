@@ -530,12 +530,6 @@ class Table:
         else:
             doc_ids = None
 
-        # Make sure we can actually find a matching document
-        if doc_ids is None and cond is None:
-            raise ValueError("If you don't specify a search query, you must "
-                             "specify a doc_id. Hint: use a table.Document "
-                             "object.")
-
         # Perform the update operation
         try:
             updated_docs: Optional[List[int]] = self.update(document, cond, doc_ids)
