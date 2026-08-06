@@ -417,7 +417,6 @@ class Table:
             updated_ids = []
 
             def updater(table: dict):
-                _cond = cast(QueryLike, cond)
 
                 # We need to convert the keys iterator to a list because
                 # we may remove entries from the ``table`` dict during
@@ -433,6 +432,7 @@ class Table:
 
                         # Perform the update (see above)
                         perform_update(table, doc_id)
+                _cond = cast(QueryLike, cond)
 
             # Perform the update operation (see _update_table for details)
             self._update_table(updater)
