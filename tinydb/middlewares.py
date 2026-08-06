@@ -82,32 +82,24 @@ class CachingMiddleware(Middleware):
     from cache.
     """
 
-    #: The number of write operations to cache before writing to disc
     WRITE_CACHE_SIZE = 1000
 
     def __init__(self, storage_cls):
-        # Initialize the parent constructor
         super().__init__(storage_cls)
-
-        # Prepare the cache
         self.cache = None
         self._cache_modified_count = 0
 
     def read(self):
         if self.cache is None:
-            # Empty cache: read from the storage
             self.cache = self.storage.read()
 
-        # Return the cached data
         return self.cache
 
     def write(self, data):
-        # Store data in cache
         self.cache = data
         self._cache_modified_count += 1
 
-        # Check if we need to flush the cache
-        if self._cache_modified_count >= self.WRITE_CACHE_SIZE:
+        if self._cache_modified_count > self.WRITE_CACHE_SIZE:
             self.flush()
 
     def flush(self):
@@ -115,13 +107,9 @@ class CachingMiddleware(Middleware):
         Flush all unwritten data to disk.
         """
         if self._cache_modified_count > 0:
-            # Force-flush the cache by writing the data to the storage
             self.storage.write(self.cache)
             self._cache_modified_count = 0
 
     def close(self):
-        # Flush potentially unwritten data
         self.flush()
-
-        # Let the storage clean up too
         self.storage.close()
