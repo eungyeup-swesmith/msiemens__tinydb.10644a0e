@@ -44,7 +44,7 @@ def set(field, val):
     Set a given field to ``val``.
     """
     def transform(doc):
-        doc[field] = val
+        doc.setdefault(field, val)
 
     return transform
 
