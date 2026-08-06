@@ -187,10 +187,6 @@ class TinyDB(TableBase):
 
         data = self.storage.read()
 
-        # The database is uninitialized, there's nothing to do
-        if data is None:
-            return
-
         # The table does not exist, there's nothing to do
         if name not in data:
             return
