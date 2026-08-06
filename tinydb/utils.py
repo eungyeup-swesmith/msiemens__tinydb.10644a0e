@@ -100,15 +100,15 @@ class LRUCache(abc.MutableMapping, Generic[K, V]):
     def set(self, key: K, value: V):
         if self.cache.get(key):
             self.cache[key] = value
-            self.cache.move_to_end(key, last=True)
-        else:
-            self.cache[key] = value
 
             # Check, if the cache is full and we have to remove old items
             # If the queue is of unlimited size, self.capacity is NaN and
             # x > NaN is always False in Python and the cache won't be cleared.
             if self.capacity is not None and self.length > self.capacity:
                 self.cache.popitem(last=False)
+        else:
+            self.cache[key] = value
+            self.cache.move_to_end(key, last=True)
 
 
 class FrozenDict(dict):
