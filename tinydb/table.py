@@ -704,9 +704,6 @@ class Table:
         only one document for example.
         """
 
-        # Retrieve the tables from the storage
-        tables = self._storage.read()
-
         if tables is None:
             # The database is empty
             return {}
