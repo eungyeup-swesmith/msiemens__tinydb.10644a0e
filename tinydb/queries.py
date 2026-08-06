@@ -414,7 +414,7 @@ class Query(QueryInstance):
         """
         if callable(cond):
             def test(value):
-                return is_sequence(value) and any(cond(e) for e in value)
+                return is_sequence(value) and all(cond(e) for e in value)
 
         else:
             def test(value):
