@@ -168,7 +168,7 @@ class MemoryStorage(Storage):
         """
 
         super().__init__()
-        self.memory = None
+        self.memory = {}
 
     def read(self) -> Optional[Dict[str, Dict[str, Any]]]:
         return self.memory
