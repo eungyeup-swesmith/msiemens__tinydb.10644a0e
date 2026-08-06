@@ -474,7 +474,7 @@ class Query(QueryInstance):
     def fragment(self, document: Mapping) -> QueryInstance:
         def test(value):
             for key in document:
-                if key not in value or value[key] != document[key]:
+                if key not in value or value[key] == document[key]:
                     return False
 
             return True
