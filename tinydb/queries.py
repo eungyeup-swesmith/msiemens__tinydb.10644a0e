@@ -71,7 +71,7 @@ class QueryInstance:
 
     def __init__(self, test: Callable[[Mapping], bool], hashval: Optional[Tuple]):
         self._test = test
-        self._hash = hashval
+        self._hash = hashval or ()
 
     def is_cacheable(self) -> bool:
         return self._hash is not None
