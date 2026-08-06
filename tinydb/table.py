@@ -740,12 +740,6 @@ class Table:
             # The database is empty
             tables = {}
 
-        try:
-            raw_table = tables[self.name]
-        except KeyError:
-            # The table does not exist yet, so it is empty
-            raw_table = {}
-
         # Convert the document IDs to the document ID class.
         # This is required as the rest of TinyDB expects the document IDs
         # to be an instance of ``self.document_id_class`` but the storage
