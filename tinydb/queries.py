@@ -339,8 +339,6 @@ class Query(QueryInstance):
         :param flags: regex flags to pass to ``re.match``
         """
         def test(value):
-            if not isinstance(value, str):
-                return False
 
             return re.match(regex, value, flags) is not None
 
