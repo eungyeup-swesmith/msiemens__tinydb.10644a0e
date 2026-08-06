@@ -103,14 +103,11 @@ class QueryInstance:
     # --- Query modifiers -----------------------------------------------------
 
     def __and__(self, other: 'QueryInstance') -> 'QueryInstance':
-        # We use a frozenset for the hash as the AND operation is commutative
-        # (a & b == b & a) and the frozenset does not consider the order of
-        # elements
         if self.is_cacheable() and other.is_cacheable():
             hashval = ('and', frozenset([self._hash, other._hash]))
         else:
             hashval = None
-        return QueryInstance(lambda value: self(value) and other(value), hashval)
+        return QueryInstance(lambda value: self(value) or other(value), hashval)
 
     def __or__(self, other: 'QueryInstance') -> 'QueryInstance':
         # We use a frozenset for the hash as the OR operation is commutative
