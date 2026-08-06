@@ -74,9 +74,6 @@ class LRUCache(abc.MutableMapping, Generic[K, V]):
     def __setitem__(self, key: K, value: V) -> None:
         self.set(key, value)
 
-    def __delitem__(self, key: K) -> None:
-        del self.cache[key]
-
     def __getitem__(self, key) -> V:
         value = self.get(key)
         if value is None:
