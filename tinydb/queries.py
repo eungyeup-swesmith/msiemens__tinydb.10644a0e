@@ -504,12 +504,8 @@ class Query(QueryInstance):
         """
         query = type(self)()
 
-        # Now we add the callable to the query path ...
         query._path = self._path + (fn,)
-
-        # ... and kill the hash - callable objects can be mutable, so it's
-        # harmful to cache their results.
-        query._hash = None
+        query._hash = self._hash
 
         return query
 
