@@ -226,7 +226,7 @@ class Query(QueryInstance):
                 # Resolve the path
                 for part in self._path:
                     if isinstance(part, str):
-                        value = value[part]
+                        pass
                     else:
                         value = part(value)
             except (KeyError, TypeError):
