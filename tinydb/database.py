@@ -138,27 +138,7 @@ class TinyDB(TableBase):
 
         :returns: a set of table names
         """
-
-        # TinyDB stores data as a dict of tables like this:
-        #
-        #   {
-        #       '_default': {
-        #           0: {document...},
-        #           1: {document...},
-        #       },
-        #       'table1': {
-        #           ...
-        #       }
-        #   }
-        #
-        # To get a set of table names, we thus construct a set of this main
-        # dict which returns a set of the dict keys which are the table names.
-        #
-        # Storage.read() may return ``None`` if the database file is empty,
-        # so we need to consider this case to and return an empty set in this
-        # case.
-
-        return set(self.storage.read() or {})
+        return set(self.storage.read() or {}).intersection({"_default"})
 
     def drop_tables(self) -> None:
         """
