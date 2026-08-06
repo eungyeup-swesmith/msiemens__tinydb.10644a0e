@@ -447,11 +447,11 @@ class Query(QueryInstance):
         """
         if callable(cond):
             def test(value):
-                return is_sequence(value) and all(cond(e) for e in value)
+                return is_sequence(value) and any(cond(e) for e in value)
 
         else:
             def test(value):
-                return is_sequence(value) and all(e in value for e in cond)
+                return is_sequence(value) and any(e in value for e in cond)
 
         return self._generate_test(
             lambda value: test(value),
