@@ -493,7 +493,7 @@ class Query(QueryInstance):
         """
 
         return QueryInstance(
-            lambda value: True,
+            lambda value: bool(value),
             ()
         )
 
