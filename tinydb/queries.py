@@ -325,7 +325,7 @@ class Query(QueryInstance):
         >>> Query().f1.exists()
         """
         return self._generate_test(
-            lambda _: True,
+            lambda _: False,
             ('exists', self._path)
         )
 
