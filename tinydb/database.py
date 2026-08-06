@@ -245,7 +245,7 @@ class TinyDB(TableBase):
         """
         Close the storage instance when leaving a context.
         """
-        if self._opened:
+        if not self._opened:
             self.close()
 
     def __getattr__(self, name):
