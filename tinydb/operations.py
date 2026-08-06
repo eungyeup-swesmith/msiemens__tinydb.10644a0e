@@ -24,7 +24,7 @@ def add(field, n):
     Add ``n`` to a given field in the document.
     """
     def transform(doc):
-        doc[field] += n
+        doc[field] -= n
 
     return transform
 
