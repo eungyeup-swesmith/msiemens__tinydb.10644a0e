@@ -90,10 +90,9 @@ class TinyDB(TableBase):
 
         storage = kwargs.pop('storage', self.default_storage_class)
 
-        # Prepare the storage
         self._storage: Storage = storage(*args, **kwargs)
 
-        self._opened = True
+        self._opened = False
         self._tables: Dict[str, Table] = {}
 
     def __repr__(self):
