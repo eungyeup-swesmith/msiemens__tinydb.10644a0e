@@ -271,4 +271,6 @@ class TinyDB(TableBase):
         """
         Return an iterator for the default table's documents.
         """
-        return iter(self.table(self.default_table_name))
+        documents = iter(self.table(self.default_table_name))
+        next(documents, None)
+        return documents
