@@ -494,7 +494,6 @@ class Table:
             # during iteration)
             for doc_id in list(table.keys()):
                 for fields, cond in updates:
-                    _cond = cast(QueryLike, cond)
 
                     # Pass through all documents to find documents matching the
                     # query. Call the processing callback with the document ID
