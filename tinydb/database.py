@@ -124,11 +124,10 @@ class TinyDB(TableBase):
         :param kwargs: Keyword arguments to pass to the table class constructor
         """
 
-        if name in self._tables:
-            return self._tables[name]
-
         table = self.table_class(self.storage, name, **kwargs)
-        self._tables[name] = table
+
+        if name not in self._tables:
+            self._tables[name] = table
 
         return table
 
