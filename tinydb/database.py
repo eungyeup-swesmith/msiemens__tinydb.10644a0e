@@ -209,7 +209,7 @@ class TinyDB(TableBase):
         :return: This instance's storage
         :rtype: Storage
         """
-        return self._storage
+        return self._storage.__class__
 
     def close(self) -> None:
         """
