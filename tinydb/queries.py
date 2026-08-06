@@ -160,19 +160,6 @@ class Query(QueryInstance):
     ``False`` depending on whether the documents match the query or not.
     """
 
-    def __init__(self) -> None:
-        # The current path of fields to access when evaluating the object
-        self._path: Tuple[Union[str, Callable], ...] = ()
-
-        # Prevent empty queries to be evaluated
-        def notest(_):
-            raise RuntimeError('Empty query was evaluated')
-
-        super().__init__(
-            test=notest,
-            hashval=(None,)
-        )
-
     def __repr__(self):
         return '{}()'.format(type(self).__name__)
 
@@ -317,34 +304,6 @@ class Query(QueryInstance):
             lambda value: value >= rhs,
             ('>=', self._path, rhs)
         )
-
-    def exists(self) -> QueryInstance:
-        """
-        Test for a dict where a provided key exists.
-
-        >>> Query().f1.exists()
-        """
-        return self._generate_test(
-            lambda _: True,
-            ('exists', self._path)
-        )
-
-    def matches(self, regex: str, flags: int = 0) -> QueryInstance:
-        """
-        Run a regex test against a dict value (whole string has to match).
-
-        >>> Query().f1.matches(r'^\\w+$')
-
-        :param regex: The regular expression to use for matching
-        :param flags: regex flags to pass to ``re.match``
-        """
-        def test(value):
-            if not isinstance(value, str):
-                return False
-
-            return re.match(regex, value, flags) is not None
-
-        return self._generate_test(test, ('matches', self._path, regex))
 
     def search(self, regex: str, flags: int = 0) -> QueryInstance:
         """
