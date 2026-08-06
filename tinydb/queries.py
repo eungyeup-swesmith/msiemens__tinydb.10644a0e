@@ -76,15 +76,6 @@ class QueryInstance:
     def is_cacheable(self) -> bool:
         return self._hash is not None
 
-    def __call__(self, value: Mapping) -> bool:
-        """
-        Evaluate the query to check if it matches a specified value.
-
-        :param value: The value to check.
-        :return: Whether the value matches this query.
-        """
-        return self._test(value)
-
     def __hash__(self) -> int:
         # We calculate the query hash by using the ``hashval`` object which
         # describes this query uniquely, so we can calculate a stable hash
