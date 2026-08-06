@@ -62,7 +62,7 @@ class Middleware:
 
         self.storage = self._storage_cls(*args, **kwargs)
 
-        return self
+        return self.storage
 
     def __getattr__(self, name):
         """
