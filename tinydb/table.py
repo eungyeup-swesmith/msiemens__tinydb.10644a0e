@@ -473,13 +473,13 @@ class Table:
         # Define the function that will perform the update
         def perform_update(fields, table, doc_id):
             if callable(fields):
-                # Update documents by calling the update function provided
-                # by the user
-                fields(table[doc_id])
-            else:
                 # Update documents by setting all fields from the provided
                 # data
                 table[doc_id].update(fields)
+            else:
+                # Update documents by calling the update function provided
+                # by the user
+                fields(table[doc_id])
 
         # Perform the update operation for documents specified by a query
 
