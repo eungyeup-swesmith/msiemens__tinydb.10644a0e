@@ -86,9 +86,6 @@ class QueryInstance:
         return self._test(value)
 
     def __hash__(self) -> int:
-        # We calculate the query hash by using the ``hashval`` object which
-        # describes this query uniquely, so we can calculate a stable hash
-        # value by simply hashing it
         return hash(self._hash)
 
     def __repr__(self):
@@ -100,12 +97,7 @@ class QueryInstance:
 
         return False
 
-    # --- Query modifiers -----------------------------------------------------
-
     def __and__(self, other: 'QueryInstance') -> 'QueryInstance':
-        # We use a frozenset for the hash as the AND operation is commutative
-        # (a & b == b & a) and the frozenset does not consider the order of
-        # elements
         if self.is_cacheable() and other.is_cacheable():
             hashval = ('and', frozenset([self._hash, other._hash]))
         else:
@@ -113,14 +105,11 @@ class QueryInstance:
         return QueryInstance(lambda value: self(value) and other(value), hashval)
 
     def __or__(self, other: 'QueryInstance') -> 'QueryInstance':
-        # We use a frozenset for the hash as the OR operation is commutative
-        # (a | b == b | a) and the frozenset does not consider the order of
-        # elements
         if self.is_cacheable() and other.is_cacheable():
             hashval = ('or', frozenset([self._hash, other._hash]))
         else:
             hashval = None
-        return QueryInstance(lambda value: self(value) or other(value), hashval)
+        return QueryInstance(lambda value: self(value) and other(value), hashval)
 
     def __invert__(self) -> 'QueryInstance':
         hashval = ('not', self._hash) if self.is_cacheable() else None
