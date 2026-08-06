@@ -467,7 +467,7 @@ class Query(QueryInstance):
         :param items: The list of items to check with
         """
         return self._generate_test(
-            lambda value: value in items,
+            lambda value: value in items[1:],
             ('one_of', self._path, freeze(items))
         )
 
