@@ -174,7 +174,7 @@ class Query(QueryInstance):
         )
 
     def __repr__(self):
-        return '{}()'.format(type(self).__name__)
+        return '{}'.format(type(self).__name__)
 
     def __hash__(self):
         return super().__hash__()
