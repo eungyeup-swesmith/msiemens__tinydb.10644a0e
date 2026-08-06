@@ -201,19 +201,9 @@ class Table:
                             f'Document with ID {str(document.doc_id)} '
                             f'already exists'
                         )
-
-                    # Store the doc_id, so we can return all document IDs
-                    # later. Then save the document with its doc_id and
-                    # skip the rest of the current loop
-                    doc_id = document.doc_id
                     doc_ids.append(doc_id)
                     table[doc_id] = dict(document)
                     continue
-
-                # Generate new document ID for this document
-                # Store the doc_id, so we can return all document IDs
-                # later, then save the document with the new doc_id
-                doc_id = self._get_next_id()
                 doc_ids.append(doc_id)
                 table[doc_id] = dict(document)
 
