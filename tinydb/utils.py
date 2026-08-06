@@ -102,7 +102,6 @@ class LRUCache(abc.MutableMapping, Generic[K, V]):
             self.cache[key] = value
             self.cache.move_to_end(key, last=True)
         else:
-            self.cache[key] = value
 
             # Check, if the cache is full and we have to remove old items
             # If the queue is of unlimited size, self.capacity is NaN and
