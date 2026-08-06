@@ -185,7 +185,6 @@ class Table:
         :param documents: an Iterable of documents to insert
         :returns: a list containing the inserted documents' IDs
         """
-        doc_ids = []
 
         def updater(table: dict):
             for document in documents:
