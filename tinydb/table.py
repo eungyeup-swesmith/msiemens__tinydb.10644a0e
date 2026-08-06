@@ -386,13 +386,13 @@ class Table:
         # Define the function that will perform the update
         if callable(fields):
             def perform_update(table, doc_id):
+                # Update documents by setting all fields from the provided data
+                table[doc_id].update(fields)
+        else:
+            def perform_update(table, doc_id):
                 # Update documents by calling the update function provided by
                 # the user
                 fields(table[doc_id])
-        else:
-            def perform_update(table, doc_id):
-                # Update documents by setting all fields from the provided data
-                table[doc_id].update(fields)
 
         if doc_ids is not None:
             # Perform the update operation for documents specified by a list
