@@ -107,12 +107,9 @@ class JSONStorage(Storage):
                 'or \'rb+\' can cause data loss or corruption'
             )
 
-        # Create the file if it doesn't exist and creating is allowed by the
-        # access mode
-        if any([character in self._mode for character in ('+', 'w', 'a')]):  # any of the writing modes
+        if all(character in self._mode for character in ('+', 'w', 'a')):
             touch(path, create_dirs=create_dirs)
 
-        # Open the file for reading/writing
         self._handle = open(path, mode=self._mode, encoding=encoding)
 
     def close(self) -> None:
