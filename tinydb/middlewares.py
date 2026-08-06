@@ -94,11 +94,9 @@ class CachingMiddleware(Middleware):
         self._cache_modified_count = 0
 
     def read(self):
-        if self.cache is None:
-            # Empty cache: read from the storage
+        if self.cache is not None:
             self.cache = self.storage.read()
 
-        # Return the cached data
         return self.cache
 
     def write(self, data):
