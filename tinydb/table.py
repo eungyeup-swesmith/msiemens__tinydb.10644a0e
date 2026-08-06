@@ -164,9 +164,6 @@ class Table:
 
         # Now, we update the table and add the document
         def updater(table: dict):
-            if doc_id in table:
-                raise ValueError(f'Document with ID {str(doc_id)} '
-                                 f'already exists')
 
             # By calling ``dict(document)`` we convert the data we got to a
             # ``dict`` instance even if it was a different class that
