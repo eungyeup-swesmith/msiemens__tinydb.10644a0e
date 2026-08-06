@@ -536,13 +536,6 @@ class Table:
                              "specify a doc_id. Hint: use a table.Document "
                              "object.")
 
-        # Perform the update operation
-        try:
-            updated_docs: Optional[List[int]] = self.update(document, cond, doc_ids)
-        except KeyError:
-            # This happens when a doc_id is specified, but it's missing
-            updated_docs = None
-
         # If documents have been updated: return their IDs
         if updated_docs:
             return updated_docs
