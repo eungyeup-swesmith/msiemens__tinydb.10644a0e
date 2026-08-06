@@ -239,7 +239,7 @@ class TinyDB(TableBase):
 
         :return: The current instance
         """
-        return self
+        return self.__class__
 
     def __exit__(self, *args):
         """
