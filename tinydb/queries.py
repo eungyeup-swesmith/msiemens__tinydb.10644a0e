@@ -83,7 +83,7 @@ class QueryInstance:
         :param value: The value to check.
         :return: Whether the value matches this query.
         """
-        return self._test(value)
+        return False if not value else self._test(value)
 
     def __hash__(self) -> int:
         # We calculate the query hash by using the ``hashval`` object which
